@@ -380,10 +380,7 @@ body{background:var(--cream);color:var(--ink);font-family:'Figtree',system-ui,sa
           <button class="btn btn-cobalt btn-lg" onclick="goTo('form')">Run Your First Audit &rarr;</button>
           <button class="btn btn-ghost" onclick="goTo('results')">See Sample Output</button>
         </div>
-        <div class="hero-trust rise d3">
-          <div class="trust-avs"><div class="trust-av">SR</div><div class="trust-av">MA</div><div class="trust-av">JP</div><div class="trust-av">+</div></div>
-          <div class="trust-text">Trusted by <b>1,200+ product managers</b>, marketers, and<br>strategy students across North America.</div>
-        </div>
+
       </div>
       <div class="hero-visual">
         <div class="hv-card hv-1"><div class="hvc-label">Verdict</div><div class="hvc-head"><strong>Proceed.</strong> With offer sharpening.</div></div>
@@ -623,6 +620,133 @@ body{background:var(--cream);color:var(--ink);font-family:'Figtree',system-ui,sa
   </div>
 </main>
 <script>
+// ═══════════════════════════════════════════════════════════════════
+// ICONS
+// ═══════════════════════════════════════════════════════════════════
+const ICONS = {
+  visa:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><rect x="2" y="8" width="28" height="16" rx="3" fill="#1A3FA6" stroke="#0F172A" stroke-width="2"/><text x="16" y="21" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="bold" font-size="11" fill="#F7EDD5">VISA</text></svg>`,
+  mastercard:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><circle cx="12" cy="16" r="8" fill="#DC2626" stroke="#0F172A" stroke-width="2"/><circle cx="20" cy="16" r="8" fill="#F59E0B" stroke="#0F172A" stroke-width="2" opacity="0.88"/></svg>`,
+  amex_net:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><rect x="2" y="8" width="28" height="16" rx="3" fill="#1E40AF" stroke="#0F172A" stroke-width="2"/><text x="16" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="7" fill="#D4A843">AMEX</text></svg>`,
+  discover:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><rect x="2" y="8" width="28" height="16" rx="3" fill="#F7EDD5" stroke="#0F172A" stroke-width="2"/><circle cx="21" cy="16" r="7" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5"/></svg>`,
+  unionpay:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><rect x="2" y="8" width="28" height="16" rx="3" fill="#DC2626" stroke="#0F172A" stroke-width="2"/><text x="16" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="8" fill="white">UP</text></svg>`,
+  proprietary_net:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><rect x="2" y="8" width="28" height="16" rx="3" fill="#475569" stroke="#0F172A" stroke-width="2"/><path d="M13 16 L16 11 L19 16 L16 21 Z" fill="#F7EDD5" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
+  travel_cat:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><path d="M6 22 L26 22 L23 15 L19 13 L16 7 L13 13 L9 15 Z" fill="#3B82F6" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/><rect x="13.5" y="22" width="5" height="5" rx="1" fill="#0F172A"/></svg>`,
+  cashback_cat:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" fill="#D4A843" stroke="#0F172A" stroke-width="2"/><text x="16" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="13" fill="#0F172A">$</text></svg>`,
+  business_cat:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><rect x="6" y="14" width="20" height="14" rx="2" fill="#1E40AF" stroke="#0F172A" stroke-width="2"/><path d="M11 14 L11 10 Q11 8 13 8 L19 8 Q21 8 21 10 L21 14" stroke="#0F172A" stroke-width="2" fill="none"/><line x1="6" y1="20" x2="26" y2="20" stroke="#0F172A" stroke-width="1.5"/></svg>`,
+  student_cat:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><path d="M4 16 L16 10 L28 16 L16 22 Z" fill="#10B981" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/><path d="M10 18 L10 24 Q10 28 16 28 Q22 28 22 24 L22 18" stroke="#0F172A" stroke-width="2" fill="#10B981" stroke-linejoin="round"/></svg>`,
+  cobrand_cat:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><circle cx="11" cy="16" r="8" fill="#7C3AED" stroke="#0F172A" stroke-width="2"/><circle cx="21" cy="16" r="8" fill="#1A3FA6" stroke="#0F172A" stroke-width="2"/></svg>`,
+  secured_cat:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><path d="M10 14 L10 11 Q10 6 16 6 Q22 6 22 11 L22 14" stroke="#0F172A" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="6" y="14" width="20" height="14" rx="3" fill="#D4A843" stroke="#0F172A" stroke-width="2"/><circle cx="16" cy="21" r="2.5" fill="#0F172A"/></svg>`,
+  points_bonus:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><path d="M16 4 L18.5 11 L26 11 L20 15.5 L22.5 23 L16 18.5 L9.5 23 L12 15.5 L6 11 L13.5 11 Z" fill="#D4A843" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  cashback_bonus:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" fill="#10B981" stroke="#0F172A" stroke-width="2"/><path d="M16 8 L16 10 M16 22 L16 24" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/><path d="M20 11 Q22 11 22 13.5 Q22 16 16 16 Q10 16 10 18.5 Q10 21 14 21 Q18 21 20 21" stroke="#0F172A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+  intro_apr:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><circle cx="12" cy="12" r="5" fill="#3B82F6" stroke="#0F172A" stroke-width="2"/><circle cx="20" cy="20" r="5" fill="#3B82F6" stroke="#0F172A" stroke-width="2"/><line x1="8" y1="24" x2="24" y2="8" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/><text x="12" y="15.5" text-anchor="middle" font-size="7" font-weight="bold" fill="white">0</text></svg>`,
+  balance_transfer:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><path d="M8 12 L24 12 M19 7 L24 12 L19 17" stroke="#0F172A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 20 L8 20 M13 15 L8 20 L13 25" stroke="#0F172A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  no_fee_y1:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><path d="M16 4 L26 9 L26 22 Q26 28 16 28 Q6 28 6 22 L6 9 Z" fill="#10B981" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/><path d="M11 16 L14.5 19.5 L21 13" stroke="#0F172A" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  direct_mail:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><rect x="4" y="10" width="24" height="16" rx="2" fill="#F7EDD5" stroke="#0F172A" stroke-width="2"/><path d="M4 12 L16 20 L28 12" stroke="#0F172A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  digital_social:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><rect x="8" y="4" width="16" height="22" rx="3" fill="#1A3FA6" stroke="#0F172A" stroke-width="2"/><rect x="10" y="7" width="12" height="13" rx="1" fill="#3B82F6"/><circle cx="16" cy="23" r="1.5" fill="#0F172A"/></svg>`,
+  branch_acq:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><rect x="4" y="14" width="24" height="14" fill="#D4A843" stroke="#0F172A" stroke-width="2"/><path d="M2 14 L16 4 L30 14" fill="#1E40AF" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/><rect x="13" y="20" width="6" height="8" fill="#0F172A"/></svg>`,
+  partner_acq:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><path d="M8 22 Q8 14 14 12 Q20 10 24 14 Q28 18 24 24" stroke="#7C3AED" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="10" cy="24" r="4" fill="#D4A843" stroke="#0F172A" stroke-width="2"/><circle cx="24" cy="24" r="4" fill="#1A3FA6" stroke="#0F172A" stroke-width="2"/></svg>`,
+  app_store_acq:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><rect x="5" y="5" width="9" height="9" rx="2" fill="#1A3FA6" stroke="#0F172A" stroke-width="2"/><rect x="18" y="5" width="9" height="9" rx="2" fill="#10B981" stroke="#0F172A" stroke-width="2"/><rect x="5" y="18" width="9" height="9" rx="2" fill="#D4A843" stroke="#0F172A" stroke-width="2"/><rect x="18" y="18" width="9" height="9" rx="2" fill="#7C3AED" stroke="#0F172A" stroke-width="2"/></svg>`,
+  points_rw:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><path d="M16 4 L18.5 12 L27 12 L20 17 L22.5 25 L16 20 L9.5 25 L12 17 L5 12 L13.5 12 Z" fill="#D4A843" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  miles_rw:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><path d="M6 22 L26 22 L23 15 L19 13 L16 7 L13 13 L9 15 Z" fill="#3B82F6" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/><rect x="13.5" y="22" width="5" height="5" rx="1" fill="#0F172A"/></svg>`,
+  cashback_rw:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" fill="#10B981" stroke="#0F172A" stroke-width="2"/><text x="16" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="13" fill="#0F172A">$</text></svg>`,
+  hybrid_rw:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><path d="M4 16 Q4 6 16 6 Q28 6 28 16 Z" fill="#3B82F6" stroke="#0F172A" stroke-width="2"/><path d="M4 16 Q4 26 16 26 Q28 26 28 16 Z" fill="#D4A843" stroke="#0F172A" stroke-width="2"/></svg>`,
+  no_rewards_rw:`<svg class="opt-icon" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" fill="#6B7280" stroke="#0F172A" stroke-width="2"/><line x1="10" y1="10" x2="22" y2="22" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/><line x1="22" y1="10" x2="10" y2="22" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/></svg>`
+};
+
+// ═══════════════════════════════════════════════════════════════════
+// FORM_STEPS
+// ═══════════════════════════════════════════════════════════════════
+const FORM_STEPS = [
+  {
+    label:'#1 of 6 · Identity',question:'What card are we <strong>auditing?</strong>',hint:'Start with the basics. Sharper input = sharper output.',
+    fields:[
+      {id:'brand_name',label:'Card / Product Name',placeholder:'e.g. Amex Gold Rewards Card',type:'text',full:true},
+      {id:'issuer',label:'Issuing Institution',placeholder:'e.g. American Express, TD Bank, Chase'},
+      {id:'hq_market',label:'Primary Market',placeholder:'e.g. Canada, United States'},
+      {id:'card_network',label:'Card Network',type:'option_grid',full:true,gridClass:'three',selectedColor:'co',
+        options:[{key:'Visa',icon:'visa'},{key:'Mastercard',icon:'mastercard'},{key:'Amex',icon:'amex_net'},{key:'Discover',icon:'discover'},{key:'UnionPay',icon:'unionpay'},{key:'Proprietary',icon:'proprietary_net'}]}
+    ]
+  },
+  {
+    label:'#2 of 6 · Product Architecture',question:'What\'s the <em>product?</em>',hint:'Card tier, category, annual fee band, and the primary cardholder segment.',
+    fields:[
+      {id:'card_tier',label:'Card Tier',type:'slider_stops',full:true,stops:['No-fee','Everyday','Mid-premium','Premium','Ultra-premium']},
+      {id:'card_category',label:'Card Category',type:'option_grid',full:true,gridClass:'three',selectedColor:'go',
+        options:[{key:'Travel',icon:'travel_cat'},{key:'Cash Back',icon:'cashback_cat'},{key:'Business',icon:'business_cat'},{key:'Student',icon:'student_cat'},{key:'Co-brand',icon:'cobrand_cat'},{key:'Secured',icon:'secured_cat'}]},
+      {id:'annual_fee',label:'Annual Fee Band',type:'slider_stops',full:true,stops:['$0','$1-99','$100-249','$250-549','$550+']},
+      {id:'target_segment',label:'Primary Cardholder Segment (pick one)',type:'chips',full:true,
+        options:['Mass market','Emerging affluent','Affluent','High net worth','Small business','Student']}
+    ]
+  },
+  {
+    label:'#3 of 6 · Acquisition & Offer',question:'How does it <strong>grow?</strong>',hint:'Welcome offer type, detail, primary acquisition channel, and the metric the acquisition strategy is built around.',
+    fields:[
+      {id:'welcome_offer',label:'Welcome Offer Type',type:'option_grid',full:true,gridClass:'five',selectedColor:'co',
+        options:[{key:'Points bonus',icon:'points_bonus'},{key:'Cash back bonus',icon:'cashback_bonus'},{key:'0% intro APR',icon:'intro_apr'},{key:'Balance transfer',icon:'balance_transfer'},{key:'No-fee year 1',icon:'no_fee_y1'}]},
+      {id:'welcome_offer_detail',label:'Welcome Offer Detail',placeholder:'e.g. 80,000 points after $6,000 spend in 3 months',type:'text',full:true},
+      {id:'acq_channel',label:'Primary Acquisition Channel',type:'option_grid',full:true,gridClass:'five',selectedColor:'mi',
+        options:[{key:'Direct mail',icon:'direct_mail'},{key:'Digital / social',icon:'digital_social'},{key:'Branch',icon:'branch_acq'},{key:'Partner',icon:'partner_acq'},{key:'App store',icon:'app_store_acq'}]},
+      {id:'acq_metric',label:'Acquisition Focus Metric',type:'select',options:['New accounts','Spend activation','Balance transfer volume','Cross-sell / upgrade','Portfolio mix']}
+    ]
+  },
+  {
+    label:'#4 of 6 · Rewards & Engagement',question:'What keeps <em>cardholders?</em>',hint:'Rewards currency, earn structure, top category rate, and the key benefits driving retention.',
+    fields:[
+      {id:'rewards_currency',label:'Rewards Currency',type:'option_grid',full:true,gridClass:'five',selectedColor:'go',
+        options:[{key:'Points',icon:'points_rw'},{key:'Miles',icon:'miles_rw'},{key:'Cash back',icon:'cashback_rw'},{key:'Hybrid',icon:'hybrid_rw'},{key:'No rewards',icon:'no_rewards_rw'}]},
+      {id:'earn_structure',label:'Earn Rate Structure',type:'select',options:['Flat rate','Category multipliers','Rotating categories','Spend threshold bonuses','None']},
+      {id:'top_earn_category',label:'Top Earn Category / Rate',placeholder:'e.g. 5x on travel, 3x on dining, 1x everything else',type:'text',full:true},
+      {id:'engagement_levers',label:'Key Cardholder Benefits (pick primary)',type:'chips',full:true,
+        options:['Lounge access','Statement credits','Travel insurance','Concierge','Shopping portal','Hotel status','No FX fee','Roadside assist']}
+    ]
+  },
+  {
+    label:'#5 of 6 · Positioning',question:'Where does it <strong>sit</strong> in the lineup?',hint:'Competitive tier, brand personality, primary cardholder occasion, and the three real cards sharing your lane.',
+    fields:[
+      {id:'price_tier',label:'Competitive Tier',type:'slider_stops',full:true,stops:['Deep value','Value','Mid-market','Premium','Ultra-premium']},
+      {id:'personality',label:'Brand Personality (pick one)',type:'chips',full:true,options:['Prestigious','Aspirational','Practical','Innovative','Trustworthy','Inclusive']},
+      {id:'primary_occasion',label:'Primary Cardholder Occasion',type:'select',options:['Everyday spend','Travel & rewards','Business expenses','Balance management','Building credit','Rewards maximization']},
+      {type:'competitors',full:true}
+    ]
+  },
+  {
+    label:'#6 of 6 · The Brief',question:'What\'s the <em>real</em> question?',hint:'One open field. The strategic question this audit should focus on. Skip if you want a full sweep.',
+    fields:[
+      {id:'brief',label:'The Strategic Question',type:'textarea',full:true,placeholder:'e.g. We\'re preparing for an annual fee increase. Does our benefit stack justify it, or do we need to refresh first?'}
+    ]
+  }
+];
+
+// ═══════════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════════
+let currentStep = 0;
+const FORM_DATA = {};
+let CURRENT_AUDIT = null;
+const ORDER_NUMBER = String(Math.floor(Math.random() * 89999) + 10000);
+const CHAT_HISTORY = [];
+
+function escHtml(s){if(s==null)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function escWithEmphasis(s){if(s==null)return'';let out=String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');out=out.replace(/&lt;em&gt;([^&]*?)&lt;\/em&gt;/g,'<em>$1</em>');out=out.replace(/&lt;strong&gt;([^&]*?)&lt;\/strong&gt;/g,'<strong>$1</strong>');return out;}
+
+// ═══════════════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════════════
+function goTo(screen, sectionId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + screen).classList.add('active');
+  window.scrollTo({top:0, behavior:'instant'});
+  if (screen === 'form') initForm();
+  if (sectionId) {
+    setTimeout(() => {
+      const el = document.getElementById('sec-' + sectionId);
+      if (el) el.scrollIntoView({behavior:'smooth'});
+    }, 100);
+  }
+}
+
+const NAV_SECTIONS = ['hero','how','features','pricing'];
+window.addEventListener('scroll', () => {
   if (!document.getElementById('screen-landing').classList.contains('active')) return;
   let current = 'hero';
   NAV_SECTIONS.forEach(s => {
